@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pink Ribbon Giving | DartForge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f14;
+      --surface: #161920;
+      --border: #252830;
+      --accent: #f5a623;
+      --accent-dim: rgba(245,166,35,0.12);
+      --text: #e8eaf0;
+      --text-muted: #7a7f8e;
+      --text-dim: #4a4f5e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: rgba(13,15,20,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-inner {
+      width: 18px;
+      height: 18px;
+      background: var(--bg);
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+    }
+
+    .logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 24px 48px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 8vw, 64px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      color: var(--text-muted);
+      font-size: 14px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span::before {
+      content: '·';
+      margin-right: 8px;
+      color: var(--text-dim);
+    }
+
+    .hero-meta span:first-child::before { content: none; }
+
+    /* Main content */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .intro-card {
+      background: var(--accent-dim);
+      border: 1px solid rgba(245,166,35,0.25);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .intro-card strong { color: var(--accent); }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      color: #c4c8d4;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      margin: 14px 0;
+    }
+
+    ul li {
+      color: #c4c8d4;
+      font-size: 15px;
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 11px;
+      top: 9px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .data-table th {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 10px 12px;
+      color: #c4c8d4;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(245,166,35,0.3);
+      transition: border-color 0.2s;
+    }
+
+    a:hover { border-bottom-color: var(--accent); }
+
+    .contact-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .contact-block p {
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 8px; }
+    }
+  
+    .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 48px; }
+    .total-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    .total-card .num { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+    .total-card .lbl { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+    .pending { color: var(--text-muted); font-style: italic; }
+    .pink { color: #f48fb1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark"><div class="logo-inner"></div></div>
+  <div class="logo-text">DART<span>FORGE</span></div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Giving</div>
+  <h1>Pink Ribbon <span class="pink">Frame</span></h1>
+  <div class="hero-meta">
+    <span>Updated each quarter</span>
+    <span>Last updated: 15 December 2026</span>
+    <span>DartForge, Anton Baken</span>
+  </div>
+</div>
+
+<main>
+
+  <div class="intro-card">
+    <strong>The short version:</strong> the Pink Ribbon avatar frame is sold in the DartForge app. Every cent DartForge receives from it goes to <a href="https://www.breastcancerfoundation.org.nz/" target="_blank" rel="noopener">Breast Cancer Foundation NZ</a>. This page shows what has been given, quarter by quarter, with the receipts.
+  </div>
+
+  <div class="totals">
+    <div class="total-card"><div class="lbl">Given so far</div><div class="num">NZ$0.00</div></div>
+    <div class="total-card"><div class="lbl">Frames sold</div><div class="num">0</div></div>
+  </div>
+
+  <section>
+    <div class="section-number">01</div>
+    <h2>How It Works</h2>
+    <p>The Pink Ribbon frame is a cosmetic avatar frame you can buy inside DartForge. It's a purchase of a digital item, not a donation, so it isn't tax deductible for you.</p>
+    <ul>
+      <li>Google Play keeps its standard store fee on each sale before paying DartForge.</li>
+      <li>DartForge keeps nothing of what is left. Every cent we receive from Pink Ribbon sales goes to Breast Cancer Foundation NZ.</li>
+      <li>We give once a quarter, after Google pays out, and post the amount and the receipt here.</li>
+      <li>Amounts are in New Zealand dollars, taken from our Google Play payout reports.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-number">02</div>
+    <h2>Quarterly Record</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>Quarter</th><th>Frames sold</th><th>Received by DartForge</th><th>Given</th><th>Receipt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Q1 2027 (Jan to Mar)</td><td colspan="4" class="pending">The Pink Ribbon frame arrives in an upcoming app update. First figures after the quarter closes.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-number">03</div>
+    <h2>Questions</h2>
+    <div class="contact-block">
+      <p>Want to check a figure or see a receipt? Email <a href="mailto:selwyndartforge@gmail.com">selwyndartforge@gmail.com</a>.</p>
+      <p>Want to give directly? You can donate to <a href="https://www.breastcancerfoundation.org.nz/" target="_blank" rel="noopener">Breast Cancer Foundation NZ</a> on their own site.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Anton Baken · DartForge · New Zealand
+</footer>
+
+</body>
+</html>
