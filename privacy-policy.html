@@ -284,8 +284,8 @@
   <div class="hero-label">Legal</div>
   <h1>Privacy Policy</h1>
   <div class="hero-meta">
-    <span>Effective: 19 April 2026</span>
-    <span>Last updated: 19 April 2026</span>
+    <span>First published: 19 April 2026</span>
+    <span>Last updated: 31 December 2026</span>
     <span>DartForge — Anton Baken</span>
   </div>
 </div>
@@ -293,137 +293,160 @@
 <main>
 
   <div class="intro-card">
-    <strong>The short version:</strong> DartForge collects only what it needs to run the app — your account details, match statistics, and app preferences. We don't sell your data, share it with advertisers, or use it for anything other than running DartForge.
+    <strong>The short version:</strong> play as a guest and your games stay on your device. Sign in and they sync so you can play online. A board camera is optional, sends video only, and is never recorded by DartForge. No ads, and we don't sell your data.
   </div>
 
   <section>
     <div class="section-number">01</div>
     <h2>Who We Are</h2>
-    <p>DartForge is developed and operated by Anton Baken, an independent developer based in New Zealand. References to "we", "us", or "our" in this policy refer to Anton Baken operating as DartForge.</p>
-    <p>If you have any questions about this policy, you can contact us at <a href="mailto:abaken87@gmail.com">abaken87@gmail.com</a>.</p>
+    <p>DartForge is developed and operated by Anton Baken, an independent developer based in New Zealand. "We", "us" and "our" in this policy mean Anton Baken operating as DartForge. This policy covers the DartForge Android app and the dartforge.cam camera page.</p>
+    <p>Questions about this policy: <a href="mailto:abaken87@gmail.com">abaken87@gmail.com</a>.</p>
   </section>
 
   <section>
     <div class="section-number">02</div>
-    <h2>What Data We Collect</h2>
-    <p>We collect the minimum data necessary to provide DartForge's features.</p>
-
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Data</th>
-          <th>Why we collect it</th>
-          <th>Stored where</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Google account email and display name</td>
-          <td>Account creation and authentication via Google Sign-In</td>
-          <td>Firebase Authentication (Google)</td>
-        </tr>
-        <tr>
-          <td>Player profile (display name, avatar, friend code)</td>
-          <td>Personalisation and social features</td>
-          <td>Firebase Firestore (Google)</td>
-        </tr>
-        <tr>
-          <td>Match statistics (scores, averages, checkouts)</td>
-          <td>Stats tracking, leaderboards, ranked progression</td>
-          <td>Firebase Firestore + local device storage (Room)</td>
-        </tr>
-        <tr>
-          <td>Ranked rating (DR, tier, season history)</td>
-          <td>Matchmaking and competitive ladder</td>
-          <td>Firebase Firestore (Google)</td>
-        </tr>
-        <tr>
-          <td>XP, badges, and cosmetic entitlements</td>
-          <td>Progression system and purchased item ownership</td>
-          <td>Firebase Firestore (Google)</td>
-        </tr>
-        <tr>
-          <td>Purchase tokens (via Google Play Billing)</td>
-          <td>Verifying Pro and subscription purchases</td>
-          <td>Firebase Firestore (Google) — token only, no payment details</td>
-        </tr>
-        <tr>
-          <td>Region (e.g. NZ, AU)</td>
-          <td>Matchmaking — finding nearby opponents</td>
-          <td>Firebase Firestore (Google)</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>We do <span class="highlight">not</span> collect: precise location, contacts, camera or microphone data, device identifiers beyond what Firebase SDK provides, or any payment card details (all payments are handled entirely by Google Play).</p>
+    <h2>Playing as a Guest</h2>
+    <p>You can play without an account. As a guest, your players, matches and training stay on your device and are not backed up to our cloud. Usage statistics and crash reports, described below, still apply.</p>
+    <p>If you sign in with Google, your profile and stats sync to our cloud so you can play online and use another device.</p>
   </section>
 
   <section>
     <div class="section-number">03</div>
-    <h2>How We Use Your Data</h2>
-    <ul>
-      <li>Running the app — match scoring, stats calculation, ranked progression, and leaderboards</li>
-      <li>Matchmaking — pairing you with opponents of similar skill in your region</li>
-      <li>Cloud sync — keeping your stats and progress consistent across your devices</li>
-      <li>Verifying purchases — confirming Pro and subscription entitlements via Google Play</li>
-      <li>Seasonal resets — applying end-of-season rank changes and XP payouts</li>
-    </ul>
-    <p>We do not use your data for advertising, profiling, or any purpose unrelated to operating DartForge.</p>
+    <h2>What Data We Collect</h2>
+    <table class="data-table">
+      <thead><tr><th>Data</th><th>Why</th><th>Where it is kept</th></tr></thead>
+      <tbody>
+        <tr><td>Google account email and display name</td><td>Signing you in</td><td>Firebase Authentication</td></tr>
+        <tr><td>Player profile: display name, photo or avatar, friend code</td><td>Showing who you are to friends and opponents</td><td>Firebase Firestore and Storage</td></tr>
+        <tr><td>Match and training results</td><td>Stats, history, leaderboards and ranked play</td><td>Your device, plus Firebase Firestore when signed in</td></tr>
+        <tr><td>Ranked rating, tier and season history</td><td>Matchmaking and the ranked ladder</td><td>Firebase Firestore</td></tr>
+        <tr><td>XP, badges and cosmetics</td><td>Your progress and what you have unlocked</td><td>Your device, plus Firebase Firestore when signed in</td></tr>
+        <tr><td>Friends, challenges and notifications</td><td>Playing with friends and telling you about challenges</td><td>Firebase Firestore</td></tr>
+        <tr><td>Country (from your SIM, mobile network or language settings) and a broad region</td><td>Flags on training leaderboards, and matchmaking. We do not use GPS or ask for location permission</td><td>Firebase Firestore</td></tr>
+        <tr><td>Notification token</td><td>Sending notifications to your device, if you allow them</td><td>Firebase Firestore. No player can read it</td></tr>
+        <tr><td>Board camera video, only if you link a camera</td><td>Showing your board to your opponent</td><td>Not stored. See Your Board Camera</td></tr>
+        <tr><td>Purchase records from Google Play</td><td>Checking what you have bought. We never see card details</td><td>Firebase Firestore</td></tr>
+        <tr><td>Usage statistics, such as which screens and game modes are used</td><td>Finding out what works and what to fix</td><td>Google Analytics for Firebase</td></tr>
+        <tr><td>Crash reports: device model, Android version and what the app was doing</td><td>Fixing crashes</td><td>Firebase Crashlytics</td></tr>
+        <tr><td>Reports about ranked matches</td><td>Dealing with false scores</td><td>Firebase Firestore. No player can read them</td></tr>
+        <tr><td>Failed attempts to pair a camera, with a scrambled (hashed) form of the internet address</td><td>Stopping people guessing pairing codes</td><td>Firebase Firestore, short term</td></tr>
+      </tbody>
+    </table>
+    <p>We do <span class="highlight">not</span> collect precise location, contacts, sound from your microphone, or payment card details. There are no ads in DartForge.</p>
   </section>
 
-  <section>
+  <section id="cameras">
     <div class="section-number">04</div>
-    <h2>Third-Party Services</h2>
-    <p>DartForge uses the following Google services, each governed by Google's own privacy policy:</p>
+    <h2>Your Board Camera</h2>
+    <p>Linking a camera is optional. You can play every mode without one.</p>
     <ul>
-      <li><strong>Firebase Authentication</strong> — handles Google Sign-In. Google's authentication infrastructure processes your credentials. We receive a user ID and basic profile info.</li>
-      <li><strong>Firebase Firestore</strong> — cloud database where player profiles, match data, and rankings are stored.</li>
-      <li><strong>Firebase Cloud Functions</strong> — server-side logic for matchmaking, turn validation, purchase verification, and ranked updates. These run on Google Cloud infrastructure.</li>
-      <li><strong>Google Play Billing</strong> — handles all payment processing for Pro purchases and subscriptions. We never see your payment details — only a purchase token to verify entitlement.</li>
+      <li><strong>You start it.</strong> The camera only links after you open dartforge.cam on a device, allow the camera there, and enter the pairing code and password from your app, or scan its QR code.</li>
+      <li><strong>Video only.</strong> No sound is captured or sent.</li>
+      <li><strong>Not recorded.</strong> Video is passed on live. DartForge does not record it or keep a copy.</li>
+      <li><strong>Who can see it.</strong> Your own app, and your opponent in an online match. Before giving access, our server checks that the match is in progress and that the person asking is in it with you.</li>
+      <li><strong>Paused between matches.</strong> The app pauses your video when a match ends. If the camera is left idle outside a match, it disconnects by itself after a few minutes.</li>
+      <li><strong>Turn it off at any time.</strong> Disconnect in the app, disable it on the camera page, or close that page.</li>
     </ul>
-    <p>Google's privacy policy applies to these services: <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></p>
+    <p>Live video is carried by LiveKit Cloud, a video streaming service. It is encrypted on its way between each device and LiveKit. Our server hands out the keys to join, and a viewer's key can watch but cannot send video.</p>
+    <p>Your opponent sees whatever the camera sees, and we cannot stop someone filming their own screen. Point the camera at the board and check what is in the background.</p>
+    <p>The app also asks for camera access if you take a profile photo or scan a friend's QR code.</p>
   </section>
 
   <section>
     <div class="section-number">05</div>
-    <h2>Data Storage and Security</h2>
-    <p>Your data is stored on Google Cloud infrastructure, primarily in the <span class="highlight">us-central1</span> region. Firebase Firestore applies access rules that prevent any user from reading or modifying another user's private data.</p>
-    <p>Match statistics are also stored locally on your device using Room (Android's local database). This local data is not accessible to other apps.</p>
-    <p>We do not operate our own servers. All backend infrastructure is provided by Google Firebase and Google Cloud.</p>
+    <h2>How We Use Your Data</h2>
+    <ul>
+      <li>Running the app: scoring, stats, ranked play and leaderboards</li>
+      <li>Matching you with opponents</li>
+      <li>Keeping your progress the same across your devices</li>
+      <li>Checking purchases with Google Play</li>
+      <li>Sending notifications you have allowed</li>
+      <li>Fixing crashes and improving the app</li>
+      <li>Keeping online play fair</li>
+    </ul>
+    <p>We don't sell your data and we don't use it for advertising.</p>
   </section>
 
   <section>
     <div class="section-number">06</div>
-    <h2>Data Retention</h2>
-    <p>Your data is retained for as long as your account exists. If you delete the app without signing out, your cloud data remains stored in Firestore unless you request deletion.</p>
-    <p>To request deletion of your account and all associated data, contact us at <a href="mailto:abaken87@gmail.com">abaken87@gmail.com</a> with the subject line "Data Deletion Request". We will process the request within 30 days.</p>
+    <h2>What Other Players Can See</h2>
+    <p>When you are signed in, other signed-in players can see your display name, picture, rank, online record and level, and your training results and country on leaderboards. Your email address is not shown to other players.</p>
+    <p>If you would rather not use your real name, choose a different display name.</p>
   </section>
 
-  <section>
+  <section id="security">
     <div class="section-number">07</div>
-    <h2>Your Rights</h2>
-    <p>Depending on where you live, you may have rights regarding your personal data including the right to access, correct, or delete it. To exercise any of these rights, contact us at the address below.</p>
-    <p>For users in the European Economic Area or United Kingdom, we process your data on the basis of legitimate interests (operating the app you have installed) and contractual necessity (fulfilling purchases you have made).</p>
+    <h2>How We Keep It Secure</h2>
+    <ul>
+      <li><strong>Encrypted connections.</strong> Data sent between the app and our cloud services is encrypted on the way.</li>
+      <li><strong>No DartForge passwords.</strong> You sign in through Google, so we never hold a password for you.</li>
+      <li><strong>Access rules.</strong> Our database checks who is asking before it lets the app read or change something. Notification tokens, camera pairing codes and match reports cannot be read by any player.</li>
+      <li><strong>Checks on our server.</strong> Ranked scores, rating changes and purchases are checked on our server, not just on the phone.</li>
+      <li><strong>Camera pairing codes expire.</strong> An unused code stops working after 30 minutes. Five wrong passwords lock that pairing for 15 minutes, and repeated wrong guesses from one connection are blocked.</li>
+      <li><strong>Keys are scrambled.</strong> The long-term key that keeps your camera page linked is stored on our side only in hashed form.</li>
+      <li><strong>Camera page kept separate.</strong> The camera page cannot read player profiles, and its temporary sign-ins are deleted after about three days.</li>
+      <li><strong>Profile pictures are checked.</strong> Uploaded photos are scanned automatically by Google Cloud Vision, and ones it flags as adult or violent are removed.</li>
+      <li><strong>Not in phone backups.</strong> The app's data on your device is left out of Android's automatic cloud backup.</li>
+    </ul>
+    <p>No app can promise perfect security, and DartForge has not been independently security tested. If you find a problem, please email <a href="mailto:abaken87@gmail.com">abaken87@gmail.com</a> and we will look into it.</p>
   </section>
 
   <section>
     <div class="section-number">08</div>
-    <h2>Children</h2>
-    <p>DartForge is not directed at children under 13. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided us with personal information, please contact us and we will delete it promptly.</p>
+    <h2>Services We Use</h2>
+    <ul>
+      <li><strong>Google Firebase and Google Cloud</strong>: sign-in, database, storage, server code, notifications, analytics, crash reports and photo checks. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
+      <li><strong>Google Play</strong>: purchases, updates and reviews.</li>
+      <li><strong>LiveKit Cloud</strong>: live board video. <a href="https://livekit.com/legal/privacy-policy">LiveKit privacy policy</a></li>
+      <li><strong>Formspree</strong>: receives the account deletion form on our website. <a href="https://formspree.io">formspree.io</a></li>
+    </ul>
+    <p>Our cloud services run mainly in the United States (Google's <span class="highlight">us-central1</span> region), so your data may be handled outside your own country.</p>
   </section>
 
   <section>
     <div class="section-number">09</div>
-    <h2>Changes to This Policy</h2>
-    <p>We may update this privacy policy from time to time. When we do, we will update the "Last updated" date at the top of this page. For significant changes, we will notify users via an in-app notice.</p>
+    <h2>Your Choices</h2>
+    <ul>
+      <li><strong>Usage statistics:</strong> turn off Analytics in the app under Settings.</li>
+      <li><strong>Notifications:</strong> choose which ones you get in Settings, or turn them off in Android.</li>
+      <li><strong>Camera:</strong> never link one, or disconnect it at any time.</li>
+      <li><strong>Account:</strong> play as a guest, or <a href="delete-account.html">ask us to delete your account</a>.</li>
+    </ul>
   </section>
 
   <section>
     <div class="section-number">10</div>
+    <h2>How Long We Keep Data</h2>
+    <p>We keep your account data for as long as your account exists. Removing the app does not delete it.</p>
+    <p>To have your account and its data deleted, use the <a href="delete-account.html">Delete Account page</a> or email <a href="mailto:abaken87@gmail.com">abaken87@gmail.com</a> with the subject "Data Deletion Request". We will do it within 30 days. Online matches are also part of your opponent's history, so we may keep those with your name removed.</p>
+  </section>
+
+  <section>
+    <div class="section-number">11</div>
+    <h2>Your Rights</h2>
+    <p>Depending on where you live, you may have the right to see, correct, move or delete your personal data, or to object to how it is used. Email us and we will help.</p>
+    <p>For people in the European Economic Area and the United Kingdom, we use your data to provide the app you asked for, and for our legitimate interests in keeping it working, secure and fair. You can complain to your local data protection authority. In New Zealand, that is the Office of the Privacy Commissioner.</p>
+  </section>
+
+  <section>
+    <div class="section-number">12</div>
+    <h2>Children</h2>
+    <p>DartForge is not directed at children under 13, and we do not knowingly collect personal data from them. If you believe a child under 13 has given us personal information, please contact us and we will delete it.</p>
+  </section>
+
+  <section>
+    <div class="section-number">13</div>
+    <h2>Changes to This Policy</h2>
+    <p>When this policy changes we update the date at the top. We will tell you about significant changes in the app.</p>
+    <p><strong>What changed in this version:</strong> added the board camera, guest play, notifications, analytics, crash reports, leaderboard country, security measures and the services we use.</p>
+  </section>
+
+  <section>
+    <div class="section-number">14</div>
     <h2>Contact</h2>
     <div class="contact-block">
       <p><strong>Anton Baken</strong></p>
-      <p>DartForge — Independent Developer</p>
+      <p>DartForge, Independent Developer</p>
       <p>New Zealand</p>
       <p><a href="mailto:abaken87@gmail.com">abaken87@gmail.com</a></p>
     </div>
