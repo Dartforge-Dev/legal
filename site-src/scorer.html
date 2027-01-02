@@ -1,0 +1,32 @@
+<div id="setup">
+<h1>Free darts scorer</h1>
+<p class="lead">301, 501 or 701 for up to four players. Nothing to install and no account.</p>
+<form class="box" id="form">
+<fieldset><legend>Players</legend><div id="names"></div></fieldset>
+<div class="row"><label>Start from <select id="start"><option>301</option><option selected>501</option><option>701</option></select></label>
+<label>First to <select id="legs"><option value="1">1 leg</option><option value="2" selected>2 legs</option><option value="3">3 legs</option><option value="4">4 legs</option><option value="5">5 legs</option></select></label></div>
+<button class="btn">Start match</button>
+</form>
+<p>Finish on a double or the bullseye. Your match is kept in this browser, so you can close the page and come back.</p>
+<div class="box"><p><b>Got an Android phone?</b> The DartForge app adds cricket, Killer, practice games, stats and ranked online play.</p><a class="btn" href="{STORE}">Get it on Google Play</a></div>
+</div>
+<div id="game" hidden>
+<div id="board" aria-live="polite"></div>
+<p id="msg" role="status"></p>
+<div id="typed" aria-label="Score entered">0</div>
+<div id="keys"></div>
+<div class="row"><button class="btn alt" id="undo">Undo</button><button class="btn alt" id="end">End match</button></div>
+</div>
+<dialog id="ask"><p><b>Nice finish. How many darts?</b></p><div class="row" id="darts"></div></dialog>
+<div id="over" hidden><div class="box" id="result"></div><div class="row"><button class="btn" id="again">Play again</button><a class="btn alt" id="share">Share the result</a><button class="btn alt" id="setupAgain">Change players</button></div>
+<div class="box"><p><b>Want to keep that average?</b> DartForge saves every match and shows how you are improving. It's on Android.</p><a class="btn" href="{STORE}">Get it on Google Play</a></div></div>
+<style>
+fieldset{border:0}legend{font-weight:700;margin-bottom:8px}#names{display:grid;gap:8px}#names input,select{font:600 1.05rem Barlow,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1422;color:#fff;width:100%}select{width:auto}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}.pl{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}.pl.on{border-color:var(--blue)}
+.pl .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl .s{font:400 3.6rem/1 'Bebas Neue',Impact,sans-serif}.pl .d{color:var(--soft);font-size:.92rem}.pl .r{color:var(--gold);font-weight:700;min-height:1.6em}
+#msg{min-height:1.7em;margin:8px 0 0;text-align:center;font-weight:600}#typed{font:400 2.6rem/1.1 'Bebas Neue',Impact,sans-serif;text-align:center}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:460px;margin:6px auto}#keys button{font:700 1.5rem Barlow,sans-serif;padding:13px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;touch-action:manipulation}#keys .ok{background:var(--btn)}
+dialog{margin:auto;background:var(--card);color:var(--text);border:1px solid var(--blue);border-radius:14px;padding:20px}dialog::backdrop{background:#000a}
+[hidden]{display:none!important}
+</style>
+<script src="engine.js"></script><script src="checkouts.js"></script><script src="page.js"></script>

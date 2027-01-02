@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darts result | DartForge</title>
+<meta name="description" content="A darts result shared from DartForge.">
+<link rel="canonical" href="https://dartforge-dev.github.io/legal/r/">
+<link rel="icon" type="image/svg+xml" href="../dartforge-icon.svg">
+<meta property="og:title" content="Darts result | DartForge"><meta property="og:description" content="A darts result shared from DartForge.">
+<meta property="og:url" content="https://dartforge-dev.github.io/legal/r/"><meta property="og:image" content="https://dartforge-dev.github.io/legal/img/share.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header><a href="../" aria-label="DartForge home"><img src="../dartforge-logo.svg" alt="DartForge"></a><nav><a href="../scorer/">Scorer</a><a href="../checkout-chart/">Checkouts</a><a href="../games/">Games</a></nav></header>
+<main>
+<div id="has" hidden><h1 id="t"></h1><p class="lead" id="day"></p><div class="box"><table><tbody id="rows"></tbody></table></div>
+<div class="row"><button class="btn alt" id="send">Share this</button></div></div>
+<div id="none" hidden><h1>No result here</h1><p>The link may have been cut short. Ask for it again.</p></div>
+<h2>Want your own stats?</h2><p>DartForge keeps your average, your checkouts and your best games. It's on Android, and you can start without an account.</p>
+<div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.selwynsmart.dartforge.cloud&amp;referrer=utm_source%3Dweb%26utm_medium%3Dresult_page">Get it on Google Play</a><a class="btn alt" href="../scorer/">Score in your browser</a></div>
+<script src="result.js"></script><script>
+(function(){const show=()=>{const r=Result.parse(location.hash);document.getElementById('has').hidden=!r;document.getElementById('none').hidden=!!r;if(!r)return;
+const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e};
+document.getElementById('t').textContent=r.title;document.getElementById('day').textContent=r.day?new Date(r.day+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
+document.getElementById('rows').replaceChildren(...r.rows.map(x=>{const tr=document.createElement('tr');tr.append(el('td',x.place),el('td',x.name),el('td',x.detail));if(x.place===1)tr.style.color='var(--gold)';return tr}));};
+addEventListener('hashchange',show);show();
+document.getElementById('send').onclick=async e=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied'}}catch(x){}};})();
+</script>
+</main>
+<footer>DartForge is made in New Zealand by a darts player. <a href="https://play.google.com/store/apps/details?id=com.selwynsmart.dartforge.cloud&amp;referrer=utm_source%3Dweb%26utm_medium%3Dresult_page">Get it on Google Play</a> · <a href="../privacy-policy.html">Privacy</a></footer>
+</body>
+</html>
