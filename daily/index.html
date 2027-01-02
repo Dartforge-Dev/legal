@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Checkout: one darts finish a day, same for everyone</title>
+<meta name="description" content="A new darts checkout every day, the same number for everyone. Nine darts on your own board, keep your streak, share your result. Free, no sign-up.">
+<link rel="canonical" href="https://dartforge-dev.github.io/legal/daily/">
+<link rel="icon" type="image/svg+xml" href="../dartforge-icon.svg">
+<meta property="og:title" content="Daily Checkout: one darts finish a day, same for everyone"><meta property="og:description" content="A new darts checkout every day, the same number for everyone. Nine darts on your own board, keep your streak, share your result. Free, no sign-up.">
+<meta property="og:url" content="https://dartforge-dev.github.io/legal/daily/"><meta property="og:image" content="https://dartforge-dev.github.io/legal/img/share.png"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><a href="../" aria-label="DartForge home"><img src="../dartforge-logo.svg" alt="DartForge"></a><nav><a href="../daily/">Daily</a><a href="../scorer/">Scorer</a><a href="../checkout-chart/">Checkouts</a><a href="../games/">Games</a></nav></header>
+<main>
+<div id="intro">
+<h1>Daily Checkout <span data-no></span></h1>
+<p class="lead">One number a day. Nine darts on your own board. Everyone gets the same one.</p>
+<p class="big" data-n></p>
+<div class="row mid"><button class="btn" id="start">Start</button></div>
+</div>
+<div id="game" hidden>
+<p class="top"><b>Daily Checkout <span data-no></span></b><span>Take out <span data-n></span></span></p>
+<div class="pl" aria-live="polite"><p class="s" id="left"></p><p id="route"></p><p id="visit"></p></div>
+<div id="slots"></div>
+<div class="three"><button id="rs" type="button">Single</button><button id="rd" type="button">Double</button><button id="rt" type="button">Treble</button></div>
+<div id="pad"></div>
+<button class="btn alt" id="undo">Undo last dart</button>
+</div>
+<div id="over" hidden>
+<h1>Daily Checkout <span data-no></span></h1>
+<p class="big" data-n></p><p id="how" role="status"></p><p id="list"></p>
+<div class="row mid"><button class="btn" id="share">Share</button></div>
+<textarea id="copy" rows="4" readonly hidden aria-label="Result to copy"></textarea>
+<p class="mid2">A new number tomorrow. Play every day to keep your streak, whether you get it or not.</p>
+<p class="mid2"><button class="btn alt" id="undoLast">Wrong tap? Undo the last dart</button></p>
+</div>
+<div id="more">
+<ul class="st"><li><b id="streak"></b>Streak</li><li><b id="best"></b>Best</li><li><b id="pct"></b>Out %</li><li><b id="few"></b>Fewest darts</li></ul>
+<h2>How it works</h2>
+<ul><li>You get nine darts, three visits, to take the number out. One go a day.</li><li>Finish on a double or the bullseye.</li><li>Go below zero, leave 1, or reach zero without a double and the visit is bust. The score goes back to where that visit started.</li><li>Mondays are easy. Sundays are not.</li></ul>
+<div class="box"><p><b>Get it on your phone.</b> The DartForge app for Android has the Daily Checkout too, with a reminder, next to matches, practice games and ranked online play. Streaks are kept separately in the app and on this page.</p><div class="row" style="margin-bottom:0"><a class="btn" href="https://play.google.com/store/apps/details?id=com.selwynsmart.dartforge.cloud&amp;referrer=utm_source%3Dweb%26utm_medium%3Ddaily">Get it on Google Play</a><a class="btn alt" href="../scorer/">Score a match</a></div></div>
+</div>
+<style>
+.big{font:400 clamp(5rem,min(34vw,38vh),11rem)/1 'Bebas Neue',Impact,sans-serif;text-align:center;margin:0 auto;max-width:none}.mid{justify-content:center}.mid .btn{min-width:240px;font-size:1.3rem}.mid2{text-align:center;margin-left:auto;margin-right:auto}
+#intro h1,#intro .lead,#over h1,#how,#list{text-align:center;margin-left:auto;margin-right:auto}#how{font:400 2.4rem/1.1 'Bebas Neue',Impact,sans-serif}#list{color:var(--soft);font-weight:600}
+.good .big,.good #how{color:#3ddc84}.bad .big,.bad #how{color:#ff6b6b}#copy{display:block;width:100%;max-width:420px;margin:0 auto 14px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin:22px 0 0}.st li{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px;color:var(--soft);font-size:.85rem;margin:0}.st b{display:block;color:#fff;font:400 1.9rem/1.1 'Bebas Neue',Impact,sans-serif}
+.top{display:flex;justify-content:space-between;max-width:none;margin:0 0 6px}.pl{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:8px 14px;text-align:center}.pl p{margin:0;max-width:none}.s{font:400 clamp(4rem,14vh,7rem)/1 'Bebas Neue',Impact,sans-serif}#route{color:var(--gold);font-weight:700;min-height:1.65em}#route.bust{color:#ff6b6b}#visit{color:var(--soft);font-size:.95rem}
+#slots,.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}#slots span{text-align:center;padding:6px 0;border:1px solid var(--line);border-radius:10px;color:var(--soft);font-weight:600}#slots .in{color:#fff;background:var(--card)}
+#game button{touch-action:manipulation}.three button,#pad button{font:700 1.15rem Barlow,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;cursor:pointer;height:clamp(40px,7vh,58px)}.three button[aria-pressed=true]{background:var(--btn)}
+#pad{display:grid;grid-template-columns:repeat(30,1fr);gap:6px}#pad button{grid-column:span 6;min-width:0;padding:0}#pad button:nth-child(n+21){grid-column:span 10}#pad button:last-child{border-color:#ff6b6b}#undo{width:100%;margin-top:8px;padding:10px}
+.playing header,.playing footer{display:none}.playing main{padding:10px 12px;max-width:560px}
+@media (orientation:landscape) and (max-height:520px){.playing main{max-width:none}#game:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}#game .top,#game .pl,#slots,#undo{grid-column:1}.three{grid-column:2;grid-row:1;margin:0 0 6px}#pad{grid-column:2;grid-row:2/6;align-self:start}#game button{height:clamp(38px,13.5vh,58px)}#undo{height:auto!important}.s{font-size:4rem}}
+[hidden]{display:none!important}
+</style>
+<script src="engine.js"></script><script src="../scorer/checkouts.js"></script><script src="page.js"></script>
+
+</main>
+<footer>DartForge is made in New Zealand by a darts player. <a href="https://play.google.com/store/apps/details?id=com.selwynsmart.dartforge.cloud&amp;referrer=utm_source%3Dweb%26utm_medium%3Ddaily">Get it on Google Play</a> · <a href="../privacy-policy.html">Privacy</a></footer>
+</body>
+</html>

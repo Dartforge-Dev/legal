@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://dartforge-dev.github.io/legal/</loc></url>
+<url><loc>https://dartforge-dev.github.io/legal/daily/</loc></url>
 <url><loc>https://dartforge-dev.github.io/legal/scorer/</loc></url>
 <url><loc>https://dartforge-dev.github.io/legal/checkout-chart/</loc></url>
 <url><loc>https://dartforge-dev.github.io/legal/games/</loc></url>

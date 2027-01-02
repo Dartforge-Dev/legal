@@ -33,7 +33,7 @@ footer{color:var(--soft);font-size:.95rem;border-top:1px solid var(--line);margi
 def page(path, title, desc, body, src, extra_head="", nav=True):
     depth = "../" if path else ""
     url = BASE + (path + "/" if path else "")
-    links = f'<nav><a href="{depth}scorer/">Scorer</a><a href="{depth}checkout-chart/">Checkouts</a><a href="{depth}games/">Games</a></nav>' if nav else ""
+    links = f'<nav><a href="{depth}daily/">Daily</a><a href="{depth}scorer/">Scorer</a><a href="{depth}checkout-chart/">Checkouts</a><a href="{depth}games/">Games</a></nav>' if nav else ""
     t = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -113,6 +113,7 @@ def build():
 <h2>What you can do with it</h2>
 <ul><li>Play X01 and cricket with 2 to 5 players on one phone or tablet. It works without internet.</li><li>Get a checkout route as soon as you are in range.</li><li>Practise alone against computer players, or with games that fix a weak spot.</li><li>Play ranked matches online, with a camera on your board if you like.</li></ul>
 <p>You can start without an account. iPhone is not out yet, so use the <a href="scorer/">browser scorer</a> until then.</p>
+<div class="box"><p><b>Daily Checkout.</b> One number a day, the same for everyone. Nine darts on your own board to take it out. Play it here on any phone.</p><a class="btn alt" href="daily/">Play today's</a></div>
 <h2>Games and rules</h2>{cards('')}""", "home", f'<script type="application/ld+json">{ld}</script>\n')
     page("games", "Darts games and rules: 10 games for two players or a group", "Rules for 10 darts games: Killer, Halve-It, Shanghai, cricket, Bob's 27, 121 and more, with player numbers.",
       f"<h1>Darts games and rules</h1><p class=\"lead\">Short rules for each game, and the house rules people argue about.</p>{cards('../')}" + get("games", "DartForge keeps score for you, so nobody has to do the sums. Cut-Throat is coming in the next update, the rest are there now."), "games")
@@ -142,7 +143,8 @@ document.getElementById('send').onclick=async e=>{{try{{if(navigator.share)await
 </script>""", "result_page", '<meta name="robots" content="noindex">\n')
     page("scorer", "Free online darts scorer: 501, 301 and 701 in your browser", "Score 301, 501 or 701 in your browser for 1 to 4 players. Checkout routes, averages and undo. No sign-up, works on iPhone.",
       (ROOT / "site-src/scorer.html").read_text().replace("{STORE}", store("scorer")), "scorer")
-    # the old shortcut keeps working
-    urls = ["", "scorer/", "checkout-chart/", "games/"] + [g[0] + "/" for g in GAMES]
+    page("daily", "Daily Checkout: one darts finish a day, same for everyone", "A new darts checkout every day, the same number for everyone. Nine darts on your own board, keep your streak, share your result. Free, no sign-up.",
+      (ROOT / "site-src/daily.html").read_text().replace("{STORE}", store("daily")), "daily")
+    urls = ["", "daily/", "scorer/", "checkout-chart/", "games/"] + [g[0] + "/" for g in GAMES]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 build()
