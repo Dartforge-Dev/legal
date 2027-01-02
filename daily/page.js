@@ -57,7 +57,8 @@
   $('start').onclick = () => { kept.now = { day, darts: [] }; keep(); draw(); scrollTo(0, 0); awake(); };
   $('share').onclick = async () => {
     const text = Daily.shareText(day, kept.results[day], Daily.stats(kept.results, day).streak, URL_);
-    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $('share').textContent = 'Copied. Paste it anywhere'; } } catch (e) { if (e.name !== 'AbortError') { $('copy').hidden = false; $('copy').value = text; $('copy').select(); } }
+    if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === 'AbortError') return; /* not allowed here: copy it */ }
+    try { await navigator.clipboard.writeText(text); $('share').textContent = 'Copied. Paste it anywhere'; } catch (e) { $('copy').hidden = false; $('copy').value = text; $('copy').select(); }
   };
   /* Left open overnight: show the new number, unless yesterday's is half played. */
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; const t = Daily.dayOf(new Date()); if (t !== day && !playing()) { day = t; justDone = false; draw(); } awake(); });
