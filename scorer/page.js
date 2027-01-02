@@ -2,6 +2,8 @@
   const $ = (id) => document.getElementById(id), KEY = 'df_scorer';
   const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; };
   let match = null, past = [], typed = '';
+  /* People who scanned the club poster: tell Google Play, so we can see if posters work. */
+  if (/[?&]at=club\b/.test(location.search)) document.querySelectorAll('a[href*="play.google.com"]').forEach((x) => { x.href = x.href.replace('utm_medium%3Dscorer', 'utm_medium%3Dclub_poster'); });
   const keep = () => { try { match ? localStorage.setItem(KEY, JSON.stringify({ match, past: past.slice(-60) })) : localStorage.removeItem(KEY); } catch (e) { /* private window */ } };
   /* Keep the screen on during a match. Browsers drop it when the page is hidden, so ask again. */
   let lock = null;
